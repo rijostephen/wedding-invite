@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rijo &amp; Mefi — Wedding Invitation</title>
+
+  <meta property="og:title" content="Rijo &amp; Mefi — Wedding Invitation" />
+  <meta property="og:description" content="Join Rijo Stephen &amp; Mefi S as they celebrate their wedding on March 06, 2027 in Thiruvananthapuram. Tap to view schedule and RSVP." />
+  <meta property="og:image" content="https://drive.google.com/thumbnail?id=1H2sHANUFaoV_VHs_EEyDB_TheeHnfYQ3&amp;sz=w1600" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#1B4332" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF7F2',
+            cream: '#F3ECE1',
+            gold: '#C5A059',
+            goldDark: '#A37E38',
+            sage: '#1B4332',
+            sageLight: '#2D6A4F',
+            charcoal: '#262626',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body { background-color: #FAF7F2; color: #262626; overflow-x: hidden; }
+    #envelope-overlay { transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+    #envelope-overlay.opened { opacity: 0; transform: translateY(-100%); pointer-events: none; }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .petal {
+      position: fixed; top: -40px; width: 14px; height: 18px;
+      background: radial-gradient(circle at 30% 30%, #F7DFD4, #E5B299);
+      border-radius: 150% 0 150% 0; opacity: 0.45; pointer-events: none; z-index: 30;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-10vh) rotate(0deg) translateX(0); }
+      50% { transform: translateY(50vh) rotate(180deg) translateX(25px); }
+      100% { transform: translateY(110vh) rotate(360deg) translateX(-15px); }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold/30">
+
+  <div id="envelope-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-sage text-ivory px-6 text-center">
+    <div class="max-w-md border border-gold/40 rounded-2xl p-8 sm:p-12 bg-sage/95 shadow-2xl">
+      <p class="uppercase tracking-[0.28em] text-xs text-gold mb-4">You Are Cordially Invited</p>
+      <h1 class="font-serif text-4xl sm:text-5xl text-ivory mb-3">Rijo &amp; Mefi</h1>
+      <p class="text-sm text-ivory/80 mb-8">Saturday, March 06, 2027 • Thiruvananthapuram, India</p>
+      <button id="open-invite-btn" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-gold text-sage font-semibold text-sm tracking-wide shadow-lg hover:bg-ivory transition duration-300 cursor-pointer">
+        <span>Open Invitation</span>
+        <span aria-hidden="true">✦</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="petals-container" aria-hidden="true"></div>
+
+  <header class="relative min-h-screen flex items-center justify-center text-center text-ivory overflow-hidden">
+    <img src="https://drive.google.com/thumbnail?id=1H2sHANUFaoV_VHs_EEyDB_TheeHnfYQ3&amp;sz=w1600" alt="Rijo &amp; Mefi" class="absolute inset-0 w-full h-full object-cover object-center scale-105" />
+    <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-sage/50 to-sage/90"></div>
+
+    <div class="relative z-10 max-w-2xl mx-auto px-6 py-20">
+      <p class="uppercase tracking-[0.3em] text-xs sm:text-sm text-gold mb-4">Together With Their Families</p>
+      <h1 class="font-serif text-5xl sm:text-7xl font-semibold tracking-tight mb-4">Rijo &amp; Mefi</h1>
+      <p class="text-base sm:text-lg text-ivory/90 font-light mb-8">Saturday, March 06, 2027 &bull; Thiruvananthapuram, India</p>
+
+      <div id="countdown" class="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto mb-10">
+        <div class="bg-ivory/10 backdrop-blur-md border border-gold/30 rounded-xl py-3 px-2">
+          <div id="cd-days" class="font-serif text-2xl sm:text-3xl text-gold font-semibold">00</div>
+          <div class="text-[11px] uppercase tracking-wider text-ivory/80">Days</div>
+        </div>
+        <div class="bg-ivory/10 backdrop-blur-md border border-gold/30 rounded-xl py-3 px-2">
+          <div id="cd-hours" class="font-serif text-2xl sm:text-3xl text-gold font-semibold">00</div>
+          <div class="text-[11px] uppercase tracking-wider text-ivory/80">Hours</div>
+        </div>
+        <div class="bg-ivory/10 backdrop-blur-md border border-gold/30 rounded-xl py-3 px-2">
+          <div id="cd-mins" class="font-serif text-2xl sm:text-3xl text-gold font-semibold">00</div>
+          <div class="text-[11px] uppercase tracking-wider text-ivory/80">Mins</div>
+        </div>
+        <div class="bg-ivory/10 backdrop-blur-md border border-gold/30 rounded-xl py-3 px-2">
+          <div id="cd-secs" class="font-serif text-2xl sm:text-3xl text-gold font-semibold">00</div>
+          <div class="text-[11px] uppercase tracking-wider text-ivory/80">Secs</div>
+        </div>
+      </div>
+
+      <a href="#rsvp" class="inline-block px-8 py-3.5 rounded-full bg-gold text-sage font-semibold text-sm tracking-wide shadow-xl hover:bg-ivory transition duration-300">
+        RSVP Now
+      </a>
+    </div>
+  </header>
+
+  <section id="story" class="py-20 px-6 max-w-5xl mx-auto">
+    <div class="reveal text-center max-w-2xl mx-auto mb-14">
+      <p class="uppercase tracking-[0.25em] text-xs text-goldDark font-semibold mb-2">Our Story</p>
+      <h2 class="font-serif text-3xl sm:text-4xl text-sage mb-5">Two Lives, One Journey</h2>
+      <div class="w-16 h-0.5 bg-gold mx-auto mb-6"></div>
+      <p class="text-charcoal/80 leading-relaxed text-base sm:text-lg">
+        We cannot wait to celebrate the beginning of forever with the people who shaped our lives. Join us as we exchange vows and begin our next chapter together.
+      </p>
+    </div>
+
+    <div class="reveal max-w-md mx-auto">
+      <figure class="group relative overflow-hidden rounded-2xl shadow-md bg-cream aspect-[4/5]">
+        <img src="https://drive.google.com/thumbnail?id=1H2sHANUFaoV_VHs_EEyDB_TheeHnfYQ3&amp;sz=w1000" alt="Rijo &amp; Mefi" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
+        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent p-4 text-ivory text-sm">
+          Forever begins • March 06, 2027
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="schedule" class="py-20 px-6 bg-cream/70 border-y border-gold/20">
+    <div class="max-w-xl mx-auto">
+      <div class="reveal text-center mb-14">
+        <p class="uppercase tracking-[0.25em] text-xs text-goldDark font-semibold mb-2">When &amp; Where</p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-sage mb-3">Wedding Event</h2>
+        <div class="w-16 h-0.5 bg-gold mx-auto"></div>
+      </div>
+
+      <div class="reveal bg-ivory rounded-2xl p-8 border border-gold/30 shadow-sm">
+        <span class="inline-block text-xs uppercase tracking-widest text-goldDark font-semibold mb-2">Saturday, March 06, 2027</span>
+        <h3 class="font-serif text-2xl text-sage mb-4">The Wedding Ceremony</h3>
+        <ul class="space-y-3 text-sm text-charcoal/85 mb-6">
+          <li class="flex items-start gap-2.5"><span class="text-goldDark font-bold">Time:</span><span>11:30 AM – 2:30 PM</span></li>
+          <li class="flex items-start gap-2.5"><span class="text-goldDark font-bold">Dress Code:</span><span>Traditional Festive / Pastel &amp; Gold</span></li>
+          <li class="flex items-start gap-2.5"><span class="text-goldDark font-bold">Venue:</span><span><strong>St. Sebastian's Auditorium</strong><br />Vizhinjam - Balarapuram Road, Balaramapuram, Thiruvananthapuram, Kerala 695501</span></li>
+        </ul>
+        <a href="https://www.google.com/maps/place/St.+Sebastian's+Auditorium/@8.4155254,77.0385461,17z/data=!3m1!4b1!4m6!3m5!1s0x3b05afbbda35c94b:0x4b7b4bb68b80f5cb!8m2!3d8.4155201!4d77.041121!16s%2Fg%2F12hmddg6r?entry=ttu&amp;g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-full py-3 px-5 rounded-xl border border-sage text-sage font-medium text-sm hover:bg-sage hover:text-ivory transition duration-300">
+          Open in Google Maps &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="rsvp" class="py-20 px-6 max-w-xl mx-auto">
+    <div class="reveal bg-ivory rounded-3xl p-8 sm:p-10 border border-gold/40 shadow-xl">
+      <div class="text-center mb-8">
+        <p class="uppercase tracking-[0.25em] text-xs text-goldDark font-semibold mb-2">Kindly Respond</p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-sage mb-2">RSVP</h2>
+        <p class="text-sm text-charcoal/70">Please let us know if you can join us by February 15, 2027.</p>
+      </div>
+
+      <form id="rsvp-form" class="space-y-5">
+        <div>
+          <label for="full_name" class="block text-xs uppercase tracking-wider font-semibold text-sage mb-1.5">Full Name *</label>
+          <input type="text" id="full_name" name="full_name" required placeholder="e.g., Priya Sharma" class="w-full px-4 py-3 rounded-xl bg-cream/60 border border-gold/30 focus:outline-none focus:border-sage text-sm" />
+        </div>
+
+        <div>
+          <span class="block text-xs uppercase tracking-wider font-semibold text-sage mb-2">Attendance Status *</span>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="cursor-pointer">
+              <input type="radio" name="status" value="Joyfully Accepts" checked class="peer sr-only" />
+              <div class="text-center py-3 px-3 rounded-xl border border-gold/40 text-sm font-medium peer-checked:bg-sage peer-checked:text-ivory peer-checked:border-sage transition">Joyfully Accepts</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="status" value="Regretfully Declines" class="peer sr-only" />
+              <div class="text-center py-3 px-3 rounded-xl border border-gold/40 text-sm font-medium peer-checked:bg-sage peer-checked:text-ivory peer-checked:border-sage transition">Regretfully Declines</div>
+            </label>
+          </div>
+        </div>
+
+        <div id="attending-fields" class="space-y-5 transition-all duration-300">
+          <div>
+            <label for="guest_count" class="block text-xs uppercase tracking-wider font-semibold text-sage mb-1.5">Number of Guests Attending *</label>
+            <select id="guest_count" name="guest_count" class="w-full px-4 py-3 rounded-xl bg-cream/60 border border-gold/30 focus:outline-none focus:border-sage text-sm">
+              <option value="1">1 Person</option>
+              <option value="2" selected>2 People</option>
+              <option value="3">3 People</option>
+              <option value="4">4 People</option>
+              <option value="5">5 People</option>
+              <option value="6">6+ People</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="meal_preference" class="block text-xs uppercase tracking-wider font-semibold text-sage mb-1.5">Food Preference *</label>
+            <select id="meal_preference" name="meal_preference" class="w-full px-4 py-3 rounded-xl bg-cream/60 border border-gold/30 focus:outline-none focus:border-sage text-sm">
+              <option value="Veg">Veg</option>
+              <option value="Non-Veg">Non-Veg</option>
+              <option value="Kids Meal">Kids Meal</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="message" class="block text-xs uppercase tracking-wider font-semibold text-sage mb-1.5">Blessing or Note for the Couple (Optional)</label>
+          <textarea id="message" name="message" rows="3" placeholder="Write your wishes..." class="w-full px-4 py-3 rounded-xl bg-cream/60 border border-gold/30 focus:outline-none focus:border-sage text-sm"></textarea>
+        </div>
+
+        <p id="form-error" class="hidden text-xs text-red-600 font-medium"></p>
+
+        <button type="submit" id="submit-btn" class="w-full py-3.5 rounded-full bg-sage text-ivory font-semibold text-sm tracking-wide shadow-lg hover:bg-sageLight transition duration-300 cursor-pointer">
+          Confirm RSVP
+        </button>
+      </form>
+
+      <div id="rsvp-confirmation" class="hidden text-center py-6 space-y-4">
+        <div class="w-16 h-16 rounded-full bg-sage/10 text-sage flex items-center justify-center mx-auto text-3xl">✦</div>
+        <h3 class="font-serif text-2xl sm:text-3xl text-sage" id="conf-heading">Thank You!</h3>
+        <p class="text-sm text-charcoal/80 max-w-sm mx-auto" id="conf-subtext"></p>
+        <div class="pt-4 flex flex-col sm:flex-row gap-3 justify-center">
+          <button type="button" id="share-whatsapp-btn" class="px-6 py-2.5 rounded-full bg-sage text-ivory text-xs font-semibold tracking-wide hover:bg-sageLight transition cursor-pointer">
+            Share Invitation on WhatsApp
+          </button>
+          <button type="button" id="reset-rsvp-btn" class="px-6 py-2.5 rounded-full border border-gold text-sage text-xs font-semibold tracking-wide hover:bg-cream transition cursor-pointer">
+            Submit Another Response
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-10 text-center text-xs text-charcoal/60 border-t border-gold/20">
+    <p class="font-serif text-base text-sage mb-1">Rijo &amp; Mefi</p>
+    <p>Saturday, March 06, 2027 &bull; Thiruvananthapuram, India</p>
+  </footer>
+
+  <script>
+    const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzpt5l8xkUoi5VcIvnRlUbq2ReeBOHdfx9WACauDDNPOtegLHSfm-9W9ZrrfqZfkqyS/exec";
+
+    const overlay = document.getElementById('envelope-overlay');
+    const openBtn = document.getElementById('open-invite-btn');
+    const petalsContainer = document.getElementById('petals-container');
+
+    openBtn.addEventListener('click', () => {
+      overlay.classList.add('opened');
+      for (let i = 0; i < 14; i++) {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.animationDuration = (9 + Math.random() * 8) + 's';
+        p.style.animationDelay = (Math.random() * 6) + 's';
+        petalsContainer.appendChild(p);
+      }
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    const targetDate = new Date("2027-03-06T11:30:00+05:30").getTime();
+    function updateCountdown() {
+      const diff = Math.max(0, targetDate - Date.now());
+      document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const attendingFields = document.getElementById('attending-fields');
+    document.querySelectorAll('input[name="status"]').forEach((radio) => {
+      radio.addEventListener('change', (e) => {
+        attendingFields.classList.toggle('hidden', e.target.value !== 'Joyfully Accepts');
+      });
+    });
+
+    const form = document.getElementById('rsvp-form');
+    const confBox = document.getElementById('rsvp-confirmation');
+    const errorEl = document.getElementById('form-error');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorEl.classList.add('hidden');
+
+      const formData = new FormData(form);
+      const status = formData.get('status');
+      const payload = {
+        full_name: formData.get('full_name').trim(),
+        status: status,
+        guest_count: status === 'Joyfully Accepts' ? parseInt(formData.get('guest_count'), 10) : 0,
+        meal_preference: status === 'Joyfully Accepts' ? formData.get('meal_preference') : 'None',
+        message: formData.get('message').trim(),
+        created_at: new Date().toISOString().slice(0, 16).replace('T', ' ')
+      };
+
+      const submitBtn = document.getElementById('submit-btn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+
+      try {
+        await fetch(WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        form.classList.add('hidden');
+        confBox.classList.remove('hidden');
+
+        if (status === 'Joyfully Accepts') {
+          document.getElementById('conf-heading').textContent = `We Can't Wait to See You, ${payload.full_name}!`;
+          document.getElementById('conf-subtext').textContent = `Your RSVP for ${payload.guest_count} guest(s) (${payload.meal_preference}) is confirmed.`;
+          confetti({ particleCount: 90, spread: 70, origin: { y: 0.65 }, colors: ['#C5A059', '#1B4332', '#FAF7F2', '#E5B299'] });
+        } else {
+          document.getElementById('conf-heading').textContent = `Thank You for Letting Us Know, ${payload.full_name}`;
+          document.getElementById('conf-subtext').textContent = 'We will miss celebrating with you in person and appreciate your warm wishes.';
+        }
+      } catch (err) {
+        errorEl.textContent = 'Could not submit RSVP. Please check your connection and try again.';
+        errorEl.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Confirm RSVP';
+      }
+    });
+
+    document.getElementById('reset-rsvp-btn').addEventListener('click', () => {
+      form.reset();
+      attendingFields.classList.remove('hidden');
+      confBox.classList.add('hidden');
+      form.classList.remove('hidden');
+    });
+
+    document.getElementById('share-whatsapp-btn').addEventListener('click', () => {
+      const text = encodeURIComponent(`You're invited to Rijo & Mefi's wedding on Saturday, March 06, 2027! View details & RSVP here: ${window.location.href}`);
+      window.open(`https://wa.me/?text=${text}`, '_blank');
+    });
+  </script>
+</body>
+</html>
