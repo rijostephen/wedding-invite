@@ -155,8 +155,8 @@
   <section id="rsvp" class="py-20 px-6 max-w-xl mx-auto">
     <div class="reveal bg-ivory rounded-3xl p-8 sm:p-10 border border-gold/40 shadow-xl">
       <div class="text-center mb-8">
-        <p class="uppercase tracking-[0.25em] text-xs text-goldDark font-semibold mb-2">Kindly Respond</p>
-        <h2 class="font-serif text-3xl sm:text-4xl text-sage mb-2">RSVP</h2>
+        <p class="uppercase tracking-[0.25em] text-xs text-goldDark font-semibold mb-2">Kindly confirm your</p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-sage mb-2">Attendance</h2>
         <p class="text-sm text-charcoal/70">Please let us know if you can join us by March 06, 2027.</p>
       </div>
 
@@ -192,18 +192,6 @@
               <option value="6">6+ People</option>
             </select>
           </div>
-
-          <div>
-            <label for="meal_preference" class="block text-xs uppercase tracking-wider font-semibold text-sage mb-1.5">Food Preference *</label>
-            <select id="meal_preference" name="meal_preference" class="w-full px-4 py-3 rounded-xl bg-cream/60 border border-gold/30 focus:outline-none focus:border-sage text-sm">
-              <option value="Veg">Veg</option>
-              <option value="Non-Veg">Non-Veg</option>
-              <option value="Kids Meal">Kids Meal</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
           <label for="message" class="block text-xs uppercase tracking-wider font-semibold text-sage mb-1.5">Blessing or Note for the Couple (Optional)</label>
           <textarea id="message" name="message" rows="3" placeholder="Write your wishes..." class="w-full px-4 py-3 rounded-xl bg-cream/60 border border-gold/30 focus:outline-none focus:border-sage text-sm"></textarea>
         </div>
@@ -322,18 +310,18 @@
 
         if (status === 'Joyfully Accepts') {
           document.getElementById('conf-heading').textContent = `We Can't Wait to See You, ${payload.full_name}!`;
-          document.getElementById('conf-subtext').textContent = `Your RSVP for ${payload.guest_count} guest(s) (${payload.meal_preference}) is confirmed.`;
+          document.getElementById('conf-subtext').textContent = `Your attendance for ${payload.guest_count} guest(s) is confirmed.`;
           confetti({ particleCount: 90, spread: 70, origin: { y: 0.65 }, colors: ['#C5A059', '#1B4332', '#FAF7F2', '#E5B299'] });
         } else {
           document.getElementById('conf-heading').textContent = `Thank You for Letting Us Know, ${payload.full_name}`;
           document.getElementById('conf-subtext').textContent = 'We will miss celebrating with you in person and appreciate your warm wishes.';
         }
       } catch (err) {
-        errorEl.textContent = 'Could not submit RSVP. Please check your connection and try again.';
+        errorEl.textContent = 'Could not submit Response. Please check your connection and try again.';
         errorEl.classList.remove('hidden');
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Confirm RSVP';
+        submitBtn.textContent = 'Send Response';
       }
     });
 
