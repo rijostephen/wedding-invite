@@ -1,397 +1,378 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rijo &amp; Mefi — Wedding Reception</title>
-
-  <meta property="og:title" content="Rijo &amp; Mefi — Wedding Reception" />
-  <meta property="og:description" content="Join Rijo Stephen &amp; Mefi S to celebrate their Wedding Reception on Wednesday, March 10, 2027 at Kallamala, Keralam." />
-  <meta property="og:image" content="https://drive.google.com/thumbnail?id=1H2sHANUFaoV_VHs_EEyDB_TheeHnfYQ3&amp;sz=w1600" />
-  <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#1B4332" />
-
+  <title>Rijo &amp; Mefi — Reception Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            emeraldDeep: '#1B4332',
-            goldAccent: '#C9A227',
-            goldSoft: '#E2C267',
-            ivoryBg: '#FAF7F2',
-          },
-          fontFamily: {
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
   <style>
+    :root {
+      --ivory: #faf7f2;
+      --card: #ffffff;
+      --sage: #4a6355;
+      --sage-soft: #eef2ef;
+      --gold: #b08d57;
+      --ink: #242926;
+      --muted: #5d6661;
+      --border: #e5dfd5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      background-color: #FAF7F2;
-      color: #1F2937;
-      overflow-x: hidden;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background: var(--ivory);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 28px 16px 64px;
     }
-    .petal {
-      position: fixed;
-      top: -10vh;
-      width: 12px;
-      height: 16px;
-      background: rgba(232, 180, 174, 0.55);
-      border-radius: 60% 0 60% 40%;
-      pointer-events: none;
-      z-index: 10;
-      animation: fall linear infinite;
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
     }
-    @keyframes fall {
-      0% { transform: translateY(-10vh) rotate(0deg) translateX(0px); opacity: 0; }
-      15% { opacity: 0.7; }
-      100% { transform: translateY(110vh) rotate(360deg) translateX(40px); opacity: 0; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 24px;
+      box-shadow: 0 12px 32px rgba(36, 41, 38, 0.06);
+      margin-bottom: 24px;
     }
-    .glass-card {
-      background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+
+    .eyebrow {
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.75rem;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    h1, h2, h3 {
+      font-family: "Playfair Display", serif;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    h1 {
+      text-align: center;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .photo-frame {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--sage-soft);
+      margin-bottom: 16px;
+    }
+
+    .photo-frame img {
+      display: block;
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .detail-box {
+      background: var(--sage-soft);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .detail-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 1rem;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 14px;
+      background: var(--sage);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .success-box {
+      display: none;
+      text-align: center;
+      padding: 28px 20px;
+      border-radius: 18px;
+      background: var(--sage-soft);
+      border: 1px solid #d4dfd8;
+    }
+
+    .success-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .btn-whatsapp {
+      display: inline-block;
+      text-decoration: none;
+      padding: 13px 18px;
+      border-radius: 14px;
+      background: #1f8f55;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .btn-secondary {
+      padding: 12px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .error-text {
+      color: #b42318;
+      font-size: 0.9rem;
+      margin-top: 10px;
+      min-height: 20px;
+    }
+
+    .top-nav {
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    .top-nav a {
+      color: var(--sage);
+      font-weight: 600;
+      text-decoration: none;
     }
   </style>
 </head>
-<body class="font-sans antialiased">
+<body>
+  <main class="container">
+    <section class="card">
+      <div class="eyebrow">Wedding Reception</div>
+      <h1>Rijo &amp; Mefi</h1>
+      <p class="subtitle">Joyfully invite you to celebrate our reception in Keralam</p>
 
-  <!-- Floating Petals Container -->
-  <div id="petals-container" aria-hidden="true"></div>
+      <!-- Hero Photo: replace src with your Google Drive direct/thumbnail image URL -->
+      <div class="photo-frame">
+        <img id="heroPhoto" src="YOUR_HERO_PHOTO_URL" alt="Rijo and Mefi reception" />
+      </div>
 
-  <!-- Hero Section -->
-  <header class="relative min-h-screen flex items-center justify-center text-center text-white overflow-hidden">
-    <img
-      src="https://drive.google.com/thumbnail?id=1H2sHANUFaoV_VHs_EEyDB_TheeHnfYQ3&sz=w1600"
-      alt="Rijo and Mefi"
-      class="absolute inset-0 w-full h-full object-cover object-center"
-    />
-    <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/45 to-black/70"></div>
+      <!-- Extra Photo (matching index.html) -->
+      <div class="photo-frame">
+        <img id="extraPhoto" src="YOUR_EXTRA_PHOTO_URL" alt="Rijo and Mefi memories" />
+      </div>
 
-    <div class="relative z-20 px-6 max-w-2xl mx-auto">
-      <p class="uppercase tracking-[0.28em] text-xs sm:text-sm text-goldSoft font-medium mb-4">
-        Together With Their Families
+      <div class="details-grid">
+        <div class="detail-box">
+          <div class="detail-label">Date</div>
+          <div>March 10, 2027</div>
+        </div>
+        <div class="detail-box">
+          <div class="detail-label">Venue</div>
+          <div>Noorul Islam Madrasa, Kallamala</div>
+        </div>
+      </div>
+
+      <div class="top-nav">
+        <a href="index.html">View Marriage Invitation</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-bottom: 6px;">Confirm Your Attendance</h2>
+      <p class="subtitle" style="text-align: left; margin-bottom: 18px;">
+        Please let us know if you will join us for the reception.
       </p>
-      <h1 class="font-serif text-5xl sm:text-7xl font-bold tracking-tight mb-4">
-        Rijo &amp; Mefi
-      </h1>
-      <p class="text-sm sm:text-lg text-white/95 font-medium mb-2">
-        Wedding Reception
-      </p>
-      <p class="text-sm sm:text-base text-white/85 mb-8">
-        Wednesday, March 10, 2027 &bull; Kallamala, Keralam
-      </p>
 
-      <!-- Countdown Timer -->
-      <div class="grid grid-cols-4 gap-3 sm:gap-4 max-w-md mx-auto mb-10">
-        <div class="glass-card rounded-xl py-3 px-2">
-          <div id="cd-days" class="font-serif text-2xl sm:text-3xl font-bold">00</div>
-          <div class="text-[10px] sm:text-xs uppercase tracking-widest text-white/80 mt-1">Days</div>
-        </div>
-        <div class="glass-card rounded-xl py-3 px-2">
-          <div id="cd-hours" class="font-serif text-2xl sm:text-3xl font-bold">00</div>
-          <div class="text-[10px] sm:text-xs uppercase tracking-widest text-white/80 mt-1">Hours</div>
-        </div>
-        <div class="glass-card rounded-xl py-3 px-2">
-          <div id="cd-mins" class="font-serif text-2xl sm:text-3xl font-bold">00</div>
-          <div class="text-[10px] sm:text-xs uppercase tracking-widest text-white/80 mt-1">Mins</div>
-        </div>
-        <div class="glass-card rounded-xl py-3 px-2">
-          <div id="cd-secs" class="font-serif text-2xl sm:text-3xl font-bold">00</div>
-          <div class="text-[10px] sm:text-xs uppercase tracking-widest text-white/80 mt-1">Secs</div>
-        </div>
-      </div>
-
-      <a
-        href="#attendance"
-        class="inline-block bg-goldSoft hover:bg-goldAccent text-emeraldDeep font-semibold text-sm sm:text-base px-8 py-3.5 rounded-full shadow-lg transition transform hover:-translate-y-0.5"
-      >
-        Confirm Attendance &amp; Guests
-      </a>
-    </div>
-  </header>
-
-  <!-- Reception Details Section -->
-  <section id="details" class="relative z-20 py-20 px-5 sm:px-6 max-w-3xl mx-auto">
-    <div class="text-center mb-10">
-      <p class="uppercase tracking-[0.22em] text-xs font-semibold text-goldAccent mb-2">
-        Wednesday, March 10, 2027
-      </p>
-      <h2 class="font-serif text-3xl sm:text-4xl text-emeraldDeep font-semibold">
-        The Wedding Reception
-      </h2>
-    </div>
-
-    <div class="bg-white/90 border border-goldAccent/25 rounded-3xl shadow-sm p-6 sm:p-10 space-y-6">
-      <div class="grid sm:grid-cols-2 gap-6 text-sm sm:text-base">
-        <div>
-          <span class="font-semibold text-goldAccent">Time:</span>
-          <span class="text-gray-700 ml-1">6:00 PM &ndash; 9:30 PM</span>
-        </div>
-        <div>
-          <span class="font-semibold text-goldAccent">Dress Code:</span>
-          <span class="text-gray-700 ml-1">Traditional Festive / Pastel &amp; Gold</span>
-        </div>
-      </div>
-
-      <hr class="border-goldAccent/15" />
-
-      <div>
-        <h3 class="font-serif text-xl text-emeraldDeep font-semibold mb-1">
-          Venue
-        </h3>
-        <p class="text-gray-700 text-sm sm:text-base leading-relaxed">
-          Noorul Islam Madrasa, Kallamala<br />
-          Kallamala, Palakkad, Keralam
-        </p>
-      </div>
-
-      <div class="pt-2 flex flex-wrap gap-3">
-        <a
-          href="https://www.google.com/maps/place/Noorul+Islam+Madrasa.+Kallamala/@11.0522891,76.5672602,20.58z/data=!4m15!1m8!3m7!1s0x3ba8875c942b0969:0xfb42778d8389dd4e!2sKallamala,+Keralam!3b1!8m2!3d11.0488981!4d76.5690519!16s%2Fg%2F11bc636xcg!3m5!1s0x3ba887b9a1e37b49:0x69c89785b6fa531c!8m2!3d11.052268!4d76.567644!16s%2Fg%2F11pf84qjx5"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 bg-emeraldDeep text-white text-sm font-medium px-6 py-2.5 rounded-full hover:opacity-95 transition"
-        >
-          <span>Open in Google Maps</span>
-        </a>
-        <a
-          href="index.html"
-          class="inline-flex items-center gap-2 border border-emeraldDeep/30 text-emeraldDeep text-sm font-medium px-6 py-2.5 rounded-full hover:bg-emeraldDeep/5 transition"
-        >
-          <span>View Wedding Invitation</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Attendance Form Section -->
-  <section id="attendance" class="relative z-20 pb-24 px-5 sm:px-6 max-w-xl mx-auto">
-    <div class="bg-[#FDFBF7] border border-goldAccent/25 rounded-3xl shadow-md p-6 sm:p-10">
-      <div class="text-center mb-8">
-        <h2 class="font-serif text-3xl sm:text-4xl text-emeraldDeep font-semibold mb-2">
-          Attendance
-        </h2>
-        <p class="text-sm text-gray-600">
-          Please let us know if you can join us by March 10, 2027.
-        </p>
-      </div>
-
-      <form id="reception-form" class="space-y-5">
-        <div>
-          <label for="full-name" class="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-2">
-            Full Name *
-          </label>
-          <input
-            type="text"
-            id="full-name"
-            required
-            placeholder="e.g., Arjun Nair"
-            class="w-full rounded-xl border border-gray-300 bg-transparent px-4 py-3 text-sm focus:outline-none focus:border-emeraldDeep focus:ring-1 focus:ring-emeraldDeep"
-          />
+      <form id="rsvpForm">
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input id="fullName" name="name" type="text" required placeholder="Your full name" />
         </div>
 
-        <div>
-          <span class="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-2">
-            Attendance Status *
-          </span>
-          <div class="grid grid-cols-2 gap-3">
-            <button
-              type="button"
-              id="btn-accept"
-              class="status-btn rounded-xl py-3 px-4 text-sm font-semibold border transition bg-emeraldDeep text-white border-emeraldDeep"
-            >
-              Joyfully Accepts
-            </button>
-            <button
-              type="button"
-              id="btn-decline"
-              class="status-btn rounded-xl py-3 px-4 text-sm font-semibold border transition bg-transparent text-gray-700 border-gray-300 hover:border-emeraldDeep"
-            >
-              Regretfully Declines
-            </button>
-          </div>
-          <input type="hidden" id="attendance-status" value="Joyfully Accepts" />
-        </div>
-
-        <div id="guests-wrapper">
-          <label for="guest-count" class="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-2">
-            Number of Guests Attending *
-          </label>
-          <select
-            id="guest-count"
-            class="w-full rounded-xl border border-gray-300 bg-[#FDFBF7] px-4 py-3 text-sm focus:outline-none focus:border-emeraldDeep focus:ring-1 focus:ring-emeraldDeep"
-          >
-            <option value="1">1 Person</option>
-            <option value="2" selected>2 People</option>
-            <option value="3">3 People</option>
-            <option value="4">4 People</option>
-            <option value="5">5 People</option>
-            <option value="6">6+ People</option>
+        <div class="form-group">
+          <label for="status">Attendance Status</label>
+          <select id="status" name="status" required>
+            <option value="Joyfully Accepts">Joyfully Accepts</option>
+            <option value="Regretfully Declines">Regretfully Declines</option>
           </select>
         </div>
 
-        <div id="meal-wrapper">
-          <label for="meal-preference" class="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-2">
-            Meal Preference (Optional)
-          </label>
-          <select
-            id="meal-preference"
-            class="w-full rounded-xl border border-gray-300 bg-[#FDFBF7] px-4 py-3 text-sm focus:outline-none focus:border-emeraldDeep focus:ring-1 focus:ring-emeraldDeep"
-          >
-            <option value="" selected>Not specified</option>
+        <div class="form-group">
+          <label for="guests">Number of Guests</label>
+          <input id="guests" name="guests" type="number" min="0" max="20" value="1" required />
+        </div>
+
+        <div class="form-group">
+          <label for="meal">Meal Preference</label>
+          <select id="meal" name="meal">
             <option value="Traditional Feast">Traditional Feast</option>
             <option value="Vegetarian">Vegetarian</option>
             <option value="Non-Vegetarian">Non-Vegetarian</option>
           </select>
         </div>
 
-        <div>
-          <label for="wishes" class="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-2">
-            Blessing or Note for the Couple (Optional)
-          </label>
-          <textarea
-            id="wishes"
-            rows="3"
-            placeholder="Write your wishes..."
-            class="w-full rounded-xl border border-gray-300 bg-transparent px-4 py-3 text-sm focus:outline-none focus:border-emeraldDeep focus:ring-1 focus:ring-emeraldDeep"
-          ></textarea>
+        <div class="form-group">
+          <label for="message">Wishes / Note</label>
+          <textarea id="message" name="message" placeholder="Optional blessing or note"></textarea>
         </div>
 
-        <button
-          type="submit"
-          id="submit-btn"
-          class="w-full bg-emeraldDeep hover:opacity-95 text-white font-semibold py-3.5 rounded-full shadow-sm transition text-sm sm:text-base"
-        >
-          Confirm Attendance
-        </button>
-
-        <p id="form-message" class="hidden text-center text-sm font-medium pt-2"></p>
+        <button id="submitBtn" class="btn-primary" type="submit">Send Response</button>
+        <div id="errorMsg" class="error-text"></div>
       </form>
-    </div>
-  </section>
 
-  <footer class="relative z-20 text-center pb-10 px-4 text-xs text-gray-500">
-    With love, Rijo Stephen &amp; Mefi S &bull; March 2027
-  </footer>
+      <div id="rsvpSuccess" class="success-box">
+        <h3>Thank You!</h3>
+        <p style="margin-top: 8px; color: var(--muted);">
+          Your response for Rijo &amp; Mefi's reception on <strong>March 10, 2027</strong> at
+          <strong>Noorul Islam Madrasa, Kallamala</strong> has been recorded.
+        </p>
+
+        <div class="success-actions">
+          <a
+            id="whatsappShareBtn"
+            class="btn-whatsapp"
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://wa.me/?text=You%20are%20invited%20to%20Rijo%20%26%20Mefi's%20Reception%20on%20March%2010%2C%202027%20at%20Noorul%20Islam%20Madrasa%2C%20Kallamala.%20Confirm%20attendance%3A%20https%3A%2F%2Frijostephen.github.io%2Fwedding-invite%2Freception.html"
+          >
+            Share Invitation on WhatsApp
+          </a>
+          <button type="button" class="btn-secondary" onclick="resetRsvpForm()">
+            Submit Another Response
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <script>
-    // 1. Floating Petals
-    const petalsContainer = document.getElementById('petals-container');
-    for (let i = 0; i < 16; i++) {
-      const petal = document.createElement('div');
-      petal.className = 'petal';
-      petal.style.left = Math.random() * 100 + 'vw';
-      petal.style.animationDuration = (7 + Math.random() * 7) + 's';
-      petal.style.animationDelay = (Math.random() * 8) + 's';
-      petal.style.transform = `scale(${0.6 + Math.random() * 0.7})`;
-      petalsContainer.appendChild(petal);
-    }
+    // Replace with your Reception Rijo & Mefi Google Apps Script /exec URL
+    const RECEPTION_SCRIPT_URL = "YOUR_RECEPTION_APPS_SCRIPT_WEB_APP_URL";
+    const PAGE_URL = "https://rijostephen.github.io/wedding-invite/reception.html";
 
-    // 2. Countdown Timer to March 10, 2027 6:00 PM IST
-    const targetDate = new Date('2027-03-10T18:00:00+05:30').getTime();
-    function updateCountdown() {
-      const now = new Date().getTime();
-      const diff = targetDate - now;
-      if (diff <= 0) {
-        ['cd-days', 'cd-hours', 'cd-mins', 'cd-secs'].forEach(id => {
-          document.getElementById(id).textContent = '00';
-        });
-        return;
-      }
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      const secs = Math.floor((diff % (1000 * 60)) / 1000);
+    const form = document.getElementById("rsvpForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const errorMsg = document.getElementById("errorMsg");
+    const successBox = document.getElementById("rsvpSuccess");
+    const whatsappBtn = document.getElementById("whatsappShareBtn");
 
-      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
-      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
-      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
-      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
-    }
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
-    // 3. Attendance Status Toggle
-    const btnAccept = document.getElementById('btn-accept');
-    const btnDecline = document.getElementById('btn-decline');
-    const statusInput = document.getElementById('attendance-status');
-    const guestsWrapper = document.getElementById('guests-wrapper');
-    const mealWrapper = document.getElementById('meal-wrapper');
-
-    function setStatus(accepting) {
-      if (accepting) {
-        statusInput.value = 'Joyfully Accepts';
-        btnAccept.className = 'status-btn rounded-xl py-3 px-4 text-sm font-semibold border transition bg-emeraldDeep text-white border-emeraldDeep';
-        btnDecline.className = 'status-btn rounded-xl py-3 px-4 text-sm font-semibold border transition bg-transparent text-gray-700 border-gray-300 hover:border-emeraldDeep';
-        guestsWrapper.classList.remove('hidden');
-        mealWrapper.classList.remove('hidden');
-      } else {
-        statusInput.value = 'Regretfully Declines';
-        btnDecline.className = 'status-btn rounded-xl py-3 px-4 text-sm font-semibold border transition bg-emeraldDeep text-white border-emeraldDeep';
-        btnAccept.className = 'status-btn rounded-xl py-3 px-4 text-sm font-semibold border transition bg-transparent text-gray-700 border-gray-300 hover:border-emeraldDeep';
-        guestsWrapper.classList.add('hidden');
-        mealWrapper.classList.add('hidden');
-      }
-    }
-    btnAccept.addEventListener('click', () => setStatus(true));
-    btnDecline.addEventListener('click', () => setStatus(false));
-
-    // 4. Submit Form to Google Sheets Web App
-    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxqY0slGQBPPF81JWW3sPXcJP6DLiiVimp4Ms-RS-1v_NsKjZyJ3sxMKW6YRg6-IYH0/exec';
-    const form = document.getElementById('reception-form');
-    const submitBtn = document.getElementById('submit-btn');
-    const formMessage = document.getElementById('form-message');
-
-    form.addEventListener('submit', async (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Submitting...';
-      formMessage.classList.add('hidden');
+      errorMsg.textContent = "";
 
-      const status = statusInput.value;
       const payload = {
-        full_name: document.getElementById('full-name').value.trim(),
-        status: status,
-        guest_count: status === 'Joyfully Accepts' ? Number(document.getElementById('guest-count').value) : 0,
-        meal_preference: status === 'Joyfully Accepts' ? document.getElementById('meal-preference').value : '',
-        message: document.getElementById('wishes').value.trim(),
-        created_at: new Date().toISOString()
+        name: document.getElementById("fullName").value.trim(),
+        status: document.getElementById("status").value,
+        guests: Number(document.getElementById("guests").value || 0),
+        meal: document.getElementById("meal").value,
+        message: document.getElementById("message").value.trim(),
+        submittedAt: new Date().toISOString()
       };
 
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+
       try {
-        await fetch(SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
+        await fetch(RECEPTION_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
 
-        formMessage.textContent = status === 'Joyfully Accepts'
-          ? 'Thank you! Your reception attendance has been confirmed.'
-          : 'Thank you for letting us know. We will miss you!';
-        formMessage.className = 'text-center text-sm font-medium pt-2 text-emeraldDeep';
-        form.reset();
-        setStatus(true);
+        const shareText = encodeURIComponent(
+          `${payload.name} confirmed attendance for Rijo & Mefi's Reception on March 10, 2027 at Noorul Islam Madrasa, Kallamala! View invitation: ${PAGE_URL}`
+        );
+        whatsappBtn.href = `https://wa.me/?text=${shareText}`;
+
+        form.style.display = "none";
+        successBox.style.display = "block";
+
+        if (typeof confetti === "function") {
+          confetti({
+            particleCount: 120,
+            spread: 80,
+            origin: { y: 0.6 }
+          });
+        }
       } catch (err) {
-        formMessage.textContent = 'Something went wrong while saving. Please try again.';
-        formMessage.className = 'text-center text-sm font-medium pt-2 text-red-600';
+        errorMsg.textContent = "Could not submit right now. Please try again.";
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Confirm Attendance';
+        submitBtn.textContent = "Send Response";
       }
     });
+
+    function resetRsvpForm() {
+      form.reset();
+      errorMsg.textContent = "";
+      successBox.style.display = "none";
+      form.style.display = "block";
+    }
   </script>
 </body>
 </html>
